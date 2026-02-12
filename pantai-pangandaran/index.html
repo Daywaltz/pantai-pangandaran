@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pantai Pangandaran — Wisata Pantai Modern</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+
+/* ===== BODY ===== */
+body{
+    background:linear-gradient(180deg,#020617,#0f172a);
+    color:white;
+    display:flex;
+    justify-content:center;
+}
+
+.wrapper{
+    width:100%;
+    max-width:1200px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    position:sticky;
+    top:0;
+    backdrop-filter:blur(12px);
+    background:rgba(0,0,0,0.35);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    z-index:10;
+}
+
+.logo{
+    font-weight:700;
+    font-size:20px;
+}
+
+.navbar button{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:500;
+}
+
+.navbar button:hover{opacity:.8}
+
+.nav-actions{
+    display:flex;
+    gap:12px;
+}
+
+/* ===== HERO ===== */
+header{
+    height:85vh;
+    background:
+        linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.2)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover;
+    border-radius:0 0 30px 30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+header h1{
+    font-size:52px;
+    margin-bottom:10px;
+}
+
+header p{
+    max-width:600px;
+    opacity:.9;
+}
+
+.cta-btn{
+    margin-top:20px;
+    padding:12px 22px;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ===== SECTION ===== */
+section{padding:60px 25px}
+
+.section-title{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:30px;
+}
+
+/* ===== ABOUT ===== */
+.about{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+    line-height:1.8;
+    opacity:.9;
+}
+
+/* ===== FEATURES ===== */
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.feature-card{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:18px;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,0.1);
+}
+
+.feature-card h3{margin-bottom:8px}
+
+/* ===== GALLERY ===== */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.gallery img:hover{transform:scale(1.05)}
+
+/* ===== MODAL IMAGE ===== */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:16px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:30px;
+    opacity:.7;
+}
+
+/* ===== ANIMATION ===== */
+.fade{
+    opacity:0;
+    transform:translateY(20px);
+    transition:.6s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+    header h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Pangandaran Beach</div>
+    <div class="nav-actions">
+        <button onclick="scrollToSection('about')">Tentang</button>
+        <button onclick="scrollToSection('features')">Aktivitas</button>
+        <button onclick="scrollToSection('gallery')">Galeri</button>
+    </div>
+</div>
+
+<!-- HERO -->
+<header>
+    <h1>Eksplor Pantai Pangandaran</h1>
+    <p>
+        Surga wisata pantai di Jawa Barat dengan panorama matahari terbit dan terbenam,
+        pasir lembut, serta aktivitas wisata laut yang lengkap.
+    </p>
+    <button class="cta-btn" onclick="scrollToSection('gallery')">Lihat Galeri</button>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+    <h2 class="section-title">Tentang Pangandaran</h2>
+    <p class="about">
+        Pantai Pangandaran merupakan destinasi favorit wisatawan karena memiliki ombak yang
+        relatif tenang, cocok untuk berenang maupun olahraga air. Area ini juga menawarkan
+        berbagai pilihan kuliner laut, wisata perahu, hingga konservasi alam yang menarik
+        untuk dijelajahi bersama keluarga maupun teman.
+    </p>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="fade">
+    <h2 class="section-title">Aktivitas Wisata</h2>
+    <div class="features">
+        <div class="feature-card">
+            <h3>🌅 Sunrise & Sunset</h3>
+            <p>Pangandaran unik karena memungkinkan wisatawan menikmati matahari terbit dan terbenam di satu kawasan.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🚤 Wisata Perahu</h3>
+            <p>Pengunjung dapat menyewa perahu untuk mengelilingi pantai dan menikmati panorama laut.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🤿 Snorkeling</h3>
+            <p>Air yang cukup jernih membuat aktivitas snorkeling menjadi favorit wisatawan.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🍤 Kuliner Laut</h3>
+            <p>Beragam restoran seafood segar tersedia di sepanjang kawasan pantai.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="fade">
+    <h2 class="section-title">Galeri Pantai</h2>
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" onclick="openModal(this)">
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21" onclick="openModal(this)">
+        <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda" onclick="openModal(this)">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" onclick="openModal(this)">
+        <img src="https://images.unsplash.com/photo-1501959915551-4e8d30928317" onclick="openModal(this)">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206" onclick="openModal(this)">
+    </div>
+</section>
+
+<footer>
+    © 2026 Wisata Pantai Pangandaran — Website Pariwisata Modern
+</footer>
+
+</div>
+
+<!-- MODAL IMAGE -->
+<div class="modal" id="modal" onclick="closeModal()">
+    <img id="modalImg">
+</div>
+
+<script>
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView();
+}
+
+function openModal(img){
+    document.getElementById('modal').style.display='flex';
+    document.getElementById('modalImg').src=img.src;
+}
+
+function closeModal(){
+    document.getElementById('modal').style.display='none';
+}
+
+/* Scroll animation */
+const faders=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+},{threshold:.2});
+
+faders.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
